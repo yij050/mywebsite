@@ -34,6 +34,7 @@ These discontinuities give us a source of variation in class size that is essent
 
 This blog post replicates the key findings for **4th graders** from the paper: Figure I panel b, Table II columns 7 and 10 (the naive OLS baseline), and Table III Panel A columns 7, 9, and 11 (the reduced-form RDD estimates). I also replicate the detrended Figure III panel b and explain why the RDD estimates differ from the naive OLS.
 
+Previewing the results, I find that smaller classes have a statistically significant positive effect on reading scores for 4th graders, although the magnitude is modest. The effects for math are weaker and not statistically significant. These findings are consistent with Angrist and Lavy (1999) and highlight the importance of using credible identification strategies.
 
 ## Data and Sample Construction
 

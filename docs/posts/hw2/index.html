@@ -2,18 +2,15 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.9.13">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Zihui Yao">
-<meta name="dcterms.date" content="2026-04-22">
+<meta name="dcterms.date" content="2026-04-28">
 
 <title>Replication of Angrist and Lavy (1999) – My Website</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -72,14 +69,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ac077c1e730dfeb5e42400639d17284e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e145b359b9b00310f5d8cda9dc245b1d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -109,7 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -215,7 +213,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">April 22, 2026</p>
+      <p class="date">April 28, 2026</p>
     </div>
   </div>
   
@@ -233,11 +231,12 @@ window.Quarto = {
 <p>Angrist and Lavy (1999) overcome this challenge using a clever natural experiment rooted in an ancient religious rule. In the twelfth century, the rabbinic scholar Maimonides interpreted the Talmud as imposing a maximum class size of 40 students. Remarkably, this same rule has governed Israeli public school class sizes since 1969. Under Maimonides’ rule, a school with 40 students in a grade has one class of 40, but a school with 41 students must split into two classes averaging about 20.5 students. This creates sharp, predictable drops in class size at enrollment multiples of 40.</p>
 <p>These discontinuities give us a source of variation in class size that is essentially unrelated to student ability or family background. The authors use Maimonides’ rule as the basis for a <strong>regression discontinuity design (RDD)</strong> — an approach pioneered by Campbell (1969) — to estimate the causal effect of class size on test scores for Israeli elementary school students tested in 1991.</p>
 <p>This blog post replicates the key findings for <strong>4th graders</strong> from the paper: Figure I panel b, Table II columns 7 and 10 (the naive OLS baseline), and Table III Panel A columns 7, 9, and 11 (the reduced-form RDD estimates). I also replicate the detrended Figure III panel b and explain why the RDD estimates differ from the naive OLS.</p>
+<p>Previewing the results, I find that smaller classes have a statistically significant positive effect on reading scores for 4th graders, although the magnitude is modest. The effects for math are weaker and not statistically significant. These findings are consistent with Angrist and Lavy (1999) and highlight the importance of using credible identification strategies.</p>
 </section>
 <section id="data-and-sample-construction" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-sample-construction">Data and Sample Construction</h2>
 <p>The data come from the 1991 Israeli national testing program, which administered reading and math tests to all 4th and 5th graders in Jewish public schools. The unit of observation is the class. Following the authors’ do files, I apply these cleaning steps: fix scores above 100 (a known coding error), drop classes with fewer than 2 or more than 44 students, restrict to schools with enrollment above 5, limit to Jewish public schools (<code>c_leom == 1</code> and <code>c_pik &lt; 3</code>), and set test scores to missing when no students in the class took a given test. The predicted class size from Maimonides’ rule is <span class="math inline">\(f_{sc} = e_s / [\text{int}((e_s - 1)/40) + 1]\)</span>, where <span class="math inline">\(e_s\)</span> is September enrollment.</p>
-<div id="1d4c5b60" class="cell" data-execution_count="2">
+<div id="7cdcbfaa" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -314,7 +313,7 @@ Mean class size: 30.3  |  Mean enrollment: 78.3  |  Mean % disadvantaged: 13.8</
 <div id="fig-1b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-1b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-1b-output-1.png" width="949" height="516" class="figure-img">
+<img src="index_files/figure-html/fig-1b-output-1.png" width="950" height="518" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Figure I(b): Class Size in 1991 by Initial Enrollment Count (4th Grade). Dashed line shows Maimonides’ Rule prediction; solid line shows actual average class size.
@@ -429,7 +428,7 @@ Table&nbsp;1: Table II (Replication): OLS Estimates for 1991, 4th Graders. Stand
 </figcaption>
 <div aria-describedby="tbl-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display cell-output-markdown">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 14%">
 <col style="width: 14%">
@@ -578,7 +577,7 @@ Table&nbsp;2: Table III Panel A (Replication): Reduced-Form Estimates for 1991, 
 </figcaption>
 <div aria-describedby="tbl-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display cell-output-markdown">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 14%">
 <col style="width: 14%">
@@ -710,7 +709,7 @@ Table&nbsp;2: Table III Panel A (Replication): Reduced-Form Estimates for 1991, 
 <div id="fig-3b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-3b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="index_files/figure-html/fig-3b-output-1.png" width="949" height="468" class="figure-img">
+<img src="index_files/figure-html/fig-3b-output-1.png" width="950" height="470" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-3b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Figure III(b): Average Reading Scores and Predicted Class Size by Enrollment (4th Grade), Residuals from Regressions on Percent Disadvantaged and Enrollment. The approximate mirror-image pattern provides visual evidence for a causal class-size effect.
@@ -745,7 +744,7 @@ Table&nbsp;3: Comparing OLS vs.&nbsp;Reduced-Form Estimates for 4th Grade Readin
 </figcaption>
 <div aria-describedby="tbl-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display cell-output-markdown">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">

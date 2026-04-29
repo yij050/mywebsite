@@ -3,7 +3,16 @@
     "listing": "/projects.html",
     "items": [
       "/posts/hw1/index.html",
-      "/posts/hw2/index.html"
+      "/mywebsite/posts/hw1/index.html",
+      "/posts/hw2/index.html",
+      "/mywebsite/posts/hw2/index.html"
+    ]
+  },
+  {
+    "listing": "/mywebsite/projects.html",
+    "items": [
+      "/mywebsite/posts/hw1/index.html",
+      "/mywebsite/posts/hw2/index.html"
     ]
   }
 ]
